@@ -1,12 +1,17 @@
-
 package com.music.dto
+
 import kotlinx.serialization.Serializable
-import java.util.UUID
 import kotlinx.serialization.Contextual
+import kotlinx.serialization.SerialName
+import com.music.serializers.UUIDSerializer
+import java.util.UUID
 
 @Serializable
 data class ArtistDTO(
-    @Contextual val id: UUID? = null,
+    @Serializable(with = UUIDSerializer::class)
+    val id: UUID? = null,
+
     val name: String,
-    val genre: String?
+
+    val genre: String? = null
 )

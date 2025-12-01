@@ -8,7 +8,8 @@ import java.util.UUID
 
 @Serializable
 data class TrackDTO(
-    @Contextual val id: UUID? = null,
+    @Serializable(with = UUIDSerializer::class)
+    val id: UUID? = null,
 
     @SerialName("album_id")
     @Serializable(with = UUIDSerializer::class)
@@ -19,3 +20,4 @@ data class TrackDTO(
     @SerialName("duration_seconds")
     val duration: Int
 )
+
